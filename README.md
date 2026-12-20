@@ -1,6 +1,18 @@
 # Abomonation
 A mortifying serialization library for Rust
 
+---
+
+This repository is frozen; new issues and PRs will not be processed.
+
+No one should use the work in this repository.
+Rust's `unsafe` behavior is evolving, and this repository is not evolving with it.
+Although the intent of the work is to not be "unsound", by not providing safe interface to undefined behavior, it is roughly impossible to hold `abomonation` correctly.
+Again, do not use `abomonation`.
+You are welcome to read it, though!
+
+---
+
 Abomonation (spelling intentional) is a serialization library for Rust based on the very simple idea that if someone presents data for serialization it will copy those exact bits, and then follow any pointers and copy those bits, and so on. When deserializing it recovers the exact bits, and then corrects pointers to aim at the serialized forms of the chased data.
 
 **Warning**: Abomonation should not be used on any data you care strongly about, or from any computer you value the data on. The `encode` and `decode` methods do things that may be undefined behavior, and you shouldn't stand for that. Specifically, `encode` exposes padding bytes to `memcpy`, and `decode` doesn't much respect alignment.
